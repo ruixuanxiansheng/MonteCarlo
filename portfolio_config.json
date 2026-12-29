@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "research_patch": "26.2（第 4 赛季发布版）",
+  "sources": {
+    "season_4": "https://hearthstone.blizzard.com/en-us/news/23935321",
+    "patch_26_2": "https://hearthstone.blizzard.com/en-us/news/23935322/26-2-patch-notes",
+    "patch_23_2": "https://hearthstone.blizzard.com/en-us/news/23784375",
+    "patch_24_2_2": "https://hearthstone.blizzard.com/en-us/news/23852686",
+    "patch_27_2": "https://hearthstone.blizzard.com/en-us/news/23987537/27-2-patch-notes"
+  },
+  "baseline_model": "naga_config.json",
+  "scenario_id": "blues_hammer_lava",
+  "guardrail_scenarios": ["blues", "blues_hammer", "blues_hammer_corrupted"],
+  "affected_branch": "blues_lava",
+  "guardrails": {
+    "early_win_loss_pp": 1.0,
+    "late_p90_reduction_pct": 5.0,
+    "other_branch_win_loss_pp": 0.5
+  },
+  "parameters": [
+    {"id": "retention", "label": "熔岩保留比例", "core": "lava", "field": "temp_retention", "levels": [0.15, 0.20, 0.25, 0.28, 0.42], "low": 0.28, "high": 0.42, "candidate": 0.20},
+    {"id": "blue_growth", "label": "蓝调累计成长", "core": "blues", "field": "blue_growth", "levels": [0.07, 0.08, 0.12], "low": 0.08, "high": 0.12, "candidate": 0.07},
+    {"id": "cast_multiplier", "label": "沙锤施放倍率", "core": "hammer", "field": "blue_cast_multiplier", "levels": [1.5, 1.6, 2.4], "low": 1.6, "high": 2.4, "candidate": 1.5}
+  ],
+  "environments": [
+    {"id": "standard", "label": "原种子与标准对手"},
+    {"id": "new_seed", "label": "更换随机种子", "seed_offset": 1},
+    {"id": "stronger", "label": "对手强度提高", "opponent_median_multiplier": 1.15},
+    {"id": "snapshots", "label": "人工阵容快照", "use_snapshots": true}
+  ],
+  "opponent_snapshots": [
+    {"fraction": 0.3333333333333333, "boards": [{"label": "过渡偏弱", "attack": 20, "health": 24}, {"label": "均衡过渡", "attack": 25, "health": 32}, {"label": "早期提速", "attack": 32, "health": 35}]},
+    {"fraction": 0.6666666666666666, "boards": [{"label": "未成型", "attack": 53, "health": 59}, {"label": "稳定成长", "attack": 65, "health": 77}, {"label": "强势滚雪球", "attack": 79, "health": 89}]},
+    {"fraction": 1.0, "boards": [{"label": "低配成型", "attack": 94, "health": 106}, {"label": "标准成型", "attack": 123, "health": 145}, {"label": "高配成型", "attack": 160, "health": 183}]}
+  ],
+  "historical_cards": [
+    {"id": "blues", "name": "深沉蓝调歌手", "tier": 4, "attack": 2, "health": 2, "effect": "暂时提供 +1/+1 并提升后续蓝调", "source": "patch_26_2"},
+    {"id": "hammer", "name": "热情沙锤手", "tier": 3, "attack": 3, "health": 4, "effect": "每回合首次对自身施放塑造法术时复制该法术", "source": "patch_26_2"},
+    {"id": "lava", "name": "熔岩潜伏者", "tier": 2, "attack": 2, "health": 5, "effect": "每回合首次对自身施放的塑造法术永久保留", "source": "patch_24_2_2", "tier_source": "patch_23_2", "effect_source": "patch_27_2"}
+  ],
+  "economy": {
+    "starting_health": 40,
+    "starting_gold": 3,
+    "gold_cap": 10,
+    "buy_cost": 3,
+    "refresh_cost": 1,
+    "upgrade_cost": {"2": 4, "3": 5, "4": 6},
+    "shop_hit_probability": {"blues": 0.23, "hammer": 0.26, "lava": 0.30},
+    "support_stats": [3, 4],
+    "policies": [
+      {"id": "rush_tiers", "label": "早点升本找核心", "upgrade_turns": [2, 4, 6], "reserve_support_through": 0, "max_refreshes": 3},
+      {"id": "stabilize", "label": "先买战力稳血", "upgrade_turns": [3, 5, 7], "reserve_support_through": 6, "max_refreshes": 2}
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+﻿environment,environment_label,seed,policy,policy_label,turn,formation_rate,survival_rate,eliminated_before_formation_rate,win_rate_among_alive,t50,t80,total_gold_at_formation_mean,core_search_gold_at_formation_mean,damage_before_formation_mean,early_win_rate_among_alive
+standard,原种子与标准对手,20261208,rush_tiers,早点升本找核心,12,0.89780000,0.35697500,0.10140000,0.67011169,8,9.00000000,40.47560704,30.05354756,19.06215889,0.59320000
+standard,原种子与标准对手,20261208,stabilize,先买战力稳血,12,0.78572500,0.37770000,0.20570000,0.67302597,9,,46.01384072,27.39740367,20.58646473,0.65707500
+stronger,对手强度提高,20261208,rush_tiers,早点升本找核心,12,0.87087500,0.27487500,0.12842500,0.61519591,8,9.00000000,40.30033013,29.96684369,20.70714081,0.53420000
+stronger,对手强度提高,20261208,stabilize,先买战力稳血,12,0.75400000,0.30130000,0.23942500,0.61441633,9,,45.80832228,27.32798408,22.15107759,0.60112500

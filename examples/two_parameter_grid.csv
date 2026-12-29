@@ -1,0 +1,10 @@
+﻿first_parameter,first_value,second_parameter,second_value,late_p90_change_pct,early_win_delta_pp,pass
+cast_multiplier,1.60000000,blue_growth,0.08000000,-15.05873736,-0.82250000,False
+cast_multiplier,1.60000000,blue_growth,0.10000000,-12.89476322,-0.78500000,False
+cast_multiplier,1.60000000,blue_growth,0.12000000,-10.72087812,-0.73500000,False
+cast_multiplier,2.00000000,blue_growth,0.08000000,-4.25901249,-0.07250000,False
+cast_multiplier,2.00000000,blue_growth,0.10000000,0.00000000,0.00000000,False
+cast_multiplier,2.00000000,blue_growth,0.12000000,4.22442428,0.06750000,False
+cast_multiplier,2.40000000,blue_growth,0.08000000,0.59332705,0.01750000,False
+cast_multiplier,2.40000000,blue_growth,0.10000000,5.80014848,0.09000000,False
+cast_multiplier,2.40000000,blue_growth,0.12000000,11.02097008,0.16750000,False

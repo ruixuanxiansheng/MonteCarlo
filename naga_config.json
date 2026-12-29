@@ -1,0 +1,158 @@
+{
+  "model": {
+    "name": "Naga growth-combat surrogate",
+    "version": "1.0.0",
+    "turns": 12,
+    "runs_per_scenario": 40000,
+    "seed": 20261208,
+    "base_initial_attack": 6.0,
+    "base_initial_health": 7.0,
+    "base_growth_intercept": 2.0,
+    "base_growth_per_turn": 1.25,
+    "base_growth_sigma": 0.12,
+    "base_spells_intercept": 0.8,
+    "base_spells_per_turn": 0.12,
+    "base_nagas_intercept": 0.8,
+    "base_nagas_per_turn": 0.1,
+    "opponent_log_sigma": 0.28,
+    "opponent_median_multiplier": 1.03,
+    "battle_log_scale": 0.42,
+    "draw_base": 0.06,
+    "draw_scale": 0.25,
+    "max_combat_spell_bonus": 0.75,
+    "confidence_level": 0.95
+  },
+  "cores": {
+    "blues": {
+      "display_name": "深沉蓝调歌手",
+      "arrival_min": 2,
+      "arrival_max": 4,
+      "body_attack": 3.0,
+      "body_health": 4.0,
+      "blue_base": 1.0,
+      "blue_growth": 0.1,
+      "blue_health_ratio": 1.0
+    },
+    "hammer": {
+      "display_name": "热情沙锤手",
+      "arrival_min": 3,
+      "arrival_max": 5,
+      "body_attack": 5.0,
+      "body_health": 5.0,
+      "blue_cast_multiplier": 2.0
+    },
+    "lava": {
+      "display_name": "熔岩潜伏者",
+      "arrival_min": 2,
+      "arrival_max": 4,
+      "body_attack": 4.0,
+      "body_health": 5.0,
+      "temp_retention": 0.35,
+      "carry_multiplier": 1.05
+    },
+    "corrupted": {
+      "display_name": "已腐蚀的侍从",
+      "arrival_min": 4,
+      "arrival_max": 6,
+      "body_attack": 8.0,
+      "body_health": 8.0,
+      "carry_multiplier": 1.75
+    },
+    "softheart": {
+      "display_name": "柔心海妖",
+      "arrival_min": 3,
+      "arrival_max": 5,
+      "body_attack": 4.0,
+      "body_health": 5.0,
+      "spell_bonus": 2.0
+    },
+    "thaddius": {
+      "display_name": "达卡莱附魔师",
+      "arrival_min": 4,
+      "arrival_max": 6,
+      "body_attack": 5.0,
+      "body_health": 5.0,
+      "end_turn_multiplier": 2.0
+    },
+    "daggerspine": {
+      "display_name": "肌肉领主滑矛",
+      "arrival_min": 5,
+      "arrival_max": 7,
+      "body_attack": 8.0,
+      "body_health": 9.0,
+      "spell_attack": 1.0,
+      "spell_health": 1.2
+    },
+    "recruiter": {
+      "display_name": "海床招募者",
+      "arrival_min": 3,
+      "arrival_max": 5,
+      "body_attack": 4.0,
+      "body_health": 5.0,
+      "naga_bonus": 1.8
+    },
+    "crusher": {
+      "display_name": "碎地者",
+      "arrival_min": 5,
+      "arrival_max": 7,
+      "body_attack": 8.0,
+      "body_health": 8.0,
+      "naga_attack": 2.0,
+      "naga_health": 2.4
+    },
+    "athissa": {
+      "display_name": "潮汐主母阿茜萨",
+      "arrival_min": 5,
+      "arrival_max": 7,
+      "body_attack": 7.0,
+      "body_health": 8.0,
+      "spell_attack": 1.6,
+      "spell_health": 1.6
+    },
+    "vortex": {
+      "display_name": "大漩涡涌流纳迦",
+      "arrival_min": 5,
+      "arrival_max": 8,
+      "body_attack": 6.0,
+      "body_health": 7.0,
+      "combat_spell_power": 0.03
+    }
+  },
+  "scenarios": [
+    {"id": "baseline", "display_name": "无核心基准", "family": "通用", "cores": []},
+    {"id": "blues", "display_name": "蓝调", "family": "蓝调体系", "cores": ["blues"]},
+    {"id": "hammer", "display_name": "沙锤", "family": "蓝调体系", "cores": ["hammer"]},
+    {"id": "blues_hammer", "display_name": "蓝调+沙锤", "family": "蓝调体系", "cores": ["blues", "hammer"]},
+    {"id": "lava", "display_name": "熔岩", "family": "蓝调体系", "cores": ["lava"]},
+    {"id": "blues_lava", "display_name": "蓝调+熔岩", "family": "蓝调体系", "cores": ["blues", "lava"]},
+    {"id": "hammer_lava", "display_name": "沙锤+熔岩", "family": "蓝调体系", "cores": ["hammer", "lava"]},
+    {"id": "blues_hammer_lava", "display_name": "蓝调+沙锤+熔岩", "family": "蓝调体系", "cores": ["blues", "hammer", "lava"]},
+    {"id": "corrupted", "display_name": "腐蚀侍从", "family": "蓝调体系", "cores": ["corrupted"]},
+    {"id": "blues_hammer_corrupted", "display_name": "蓝调+沙锤+腐蚀侍从", "family": "蓝调体系", "cores": ["blues", "hammer", "corrupted"]},
+    {"id": "softheart", "display_name": "柔心海妖", "family": "滑矛体系", "cores": ["softheart"]},
+    {"id": "thaddius", "display_name": "达卡莱", "family": "滑矛体系", "cores": ["thaddius"]},
+    {"id": "softheart_thaddius", "display_name": "柔心+达卡莱", "family": "滑矛体系", "cores": ["softheart", "thaddius"]},
+    {"id": "daggerspine", "display_name": "滑矛", "family": "滑矛体系", "cores": ["daggerspine"]},
+    {"id": "daggerspine_softheart", "display_name": "滑矛+柔心", "family": "滑矛体系", "cores": ["daggerspine", "softheart"]},
+    {"id": "daggerspine_thaddius", "display_name": "滑矛+达卡莱", "family": "滑矛体系", "cores": ["daggerspine", "thaddius"]},
+    {"id": "daggerspine_softheart_thaddius", "display_name": "滑矛+柔心+达卡莱", "family": "滑矛体系", "cores": ["daggerspine", "softheart", "thaddius"]},
+    {"id": "recruiter", "display_name": "海床招募者", "family": "碎地者体系", "cores": ["recruiter"]},
+    {"id": "crusher", "display_name": "碎地者", "family": "碎地者体系", "cores": ["crusher"]},
+    {"id": "crusher_recruiter", "display_name": "碎地者+海床", "family": "碎地者体系", "cores": ["crusher", "recruiter"]},
+    {"id": "athissa", "display_name": "潮汐主母", "family": "主母体系", "cores": ["athissa"]},
+    {"id": "athissa_softheart", "display_name": "主母+柔心", "family": "主母体系", "cores": ["athissa", "softheart"]},
+    {"id": "vortex", "display_name": "大漩涡", "family": "主母体系", "cores": ["vortex"]},
+    {"id": "athissa_vortex", "display_name": "主母+大漩涡", "family": "主母体系", "cores": ["athissa", "vortex"]},
+    {"id": "athissa_vortex_softheart", "display_name": "主母+大漩涡+柔心", "family": "主母体系", "cores": ["athissa", "vortex", "softheart"]}
+  ],
+  "interactions": [
+    {"id": "blues_x_hammer", "display_name": "蓝调×沙锤", "a": "blues", "b": "hammer", "ab": "blues_hammer"},
+    {"id": "bluehammer_x_lava", "display_name": "蓝调沙锤×熔岩", "a": "blues_hammer", "b": "lava", "ab": "blues_hammer_lava"},
+    {"id": "bluehammer_x_corrupted", "display_name": "蓝调沙锤×腐蚀侍从", "a": "blues_hammer", "b": "corrupted", "ab": "blues_hammer_corrupted"},
+    {"id": "daggerspine_x_softheart", "display_name": "滑矛×柔心", "a": "daggerspine", "b": "softheart", "ab": "daggerspine_softheart"},
+    {"id": "daggerspine_x_thaddius", "display_name": "滑矛×达卡莱", "a": "daggerspine", "b": "thaddius", "ab": "daggerspine_thaddius"},
+    {"id": "crusher_x_recruiter", "display_name": "碎地者×海床", "a": "crusher", "b": "recruiter", "ab": "crusher_recruiter"},
+    {"id": "athissa_x_softheart", "display_name": "主母×柔心", "a": "athissa", "b": "softheart", "ab": "athissa_softheart"},
+    {"id": "athissa_x_vortex", "display_name": "主母×大漩涡", "a": "athissa", "b": "vortex", "ab": "athissa_vortex"}
+  ]
+}
